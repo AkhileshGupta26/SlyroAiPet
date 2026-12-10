@@ -1,0 +1,31 @@
+# Root monorepo ignores
+.DS_Store
+Thumbs.db
+*.log
+
+# Python / FastAPI backend
+backend/.venv/
+backend/venv/
+backend/__pycache__/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+backend/.env
+
+# Mobile / Expo
+mobile/node_modules/
+mobile/.expo/
+mobile/dist/
+mobile/web-build/
+mobile/.env
+mobile/.env*.local
+mobile/*.jks
+mobile/*.p8
+mobile/*.p12
+mobile/*.key
+mobile/*.mobileprovision
+mobile/ios/
+mobile/android/
+
+# Gradle build/cache output
+**/.gradle/

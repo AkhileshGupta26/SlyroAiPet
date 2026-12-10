@@ -1,0 +1,67 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
+  <uses-permission android:name="android.permission.READ_CALENDAR" />
+  <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+  <queries>
+    <intent>
+      <action android:name="android.intent.action.MAIN" />
+      <category android:name="android.intent.category.LAUNCHER" />
+    </intent>
+  </queries>
+
+  <application>
+    <!-- Small 2x2 Home Screen Widget -->
+    <receiver
+      android:name="expo.modules.slyronative.SlyroSmallWidgetProvider"
+      android:exported="true"
+      android:label="Slyro Companion (2x2)">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+        <action android:name="expo.modules.slyronative.ACTION_WIDGET_PET_TAP" />
+      </intent-filter>
+      <meta-data
+        android:name="android.appwidget.provider"
+        android:resource="@xml/slyro_widget_small_info" />
+    </receiver>
+
+    <!-- Medium 4x2 Home Screen Widget -->
+    <receiver
+      android:name="expo.modules.slyronative.SlyroMediumWidgetProvider"
+      android:exported="true"
+      android:label="Slyro Weather &amp; Mood (4x2)">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+        <action android:name="expo.modules.slyronative.ACTION_WIDGET_PET_TAP" />
+      </intent-filter>
+      <meta-data
+        android:name="android.appwidget.provider"
+        android:resource="@xml/slyro_widget_medium_info" />
+    </receiver>
+
+    <!-- Large 4x4 Home Screen Widget -->
+    <receiver
+      android:name="expo.modules.slyronative.SlyroLargeWidgetProvider"
+      android:exported="true"
+      android:label="Slyro Mini World (4x4)">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+        <action android:name="expo.modules.slyronative.ACTION_WIDGET_PET_TAP" />
+      </intent-filter>
+      <meta-data
+        android:name="android.appwidget.provider"
+        android:resource="@xml/slyro_widget_large_info" />
+    </receiver>
+
+    <!-- Optional MediaSession listener for Spotify/YouTube Music/player sync -->
+    <service
+      android:name="expo.modules.slyronative.SlyroMediaListenerService"
+      android:exported="true"
+      android:label="Slyro Music Dance Sync"
+      android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+      <intent-filter>
+        <action android:name="android.service.notification.NotificationListenerService" />
+      </intent-filter>
+    </service>
+  </application>
+</manifest>
